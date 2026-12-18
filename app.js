@@ -271,7 +271,10 @@
     var el = document.querySelector('.present');
     if (!el) { el = document.createElement('div'); document.body.appendChild(el); }
     el.className = 'present theme-' + (feed.group.theme || 'sunset');
+    // How long this part takes (from the board's timings): one activity's own minutes, else its section's.
+    var mins = sl.type === 'title' ? null : (sl.blocks.length === 1 && sl.blocks[0].mins != null ? sl.blocks[0].mins : (s.mins || {})[sl.section]);
     el.innerHTML = '<div class="slide" data-next>' + inner + '</div><div class="pbar"><span class="count">' + (state.slide + 1) + ' / ' + list.length + '</span>' +
+      (mins != null ? '<span class="pmins">⏱ ' + (sl.small && sl.blocks[0].mins == null ? 'Activities · ' : '') + esc(String(mins)) + ' min</span>' : '') +
       '<div class="dots">' + list.map(function (_, k) { return '<i class="' + (k === state.slide ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
       '<button class="ibtn" data-slide="-1" aria-label="Back">' + ICON.left + '</button><button class="ibtn" data-slide="1" aria-label="Forward">' + ICON.right + '</button>' +
       '<button class="ibtn" data-full aria-label="Full screen">' + ICON.full + '</button><button class="ibtn" data-close aria-label="Close">' + ICON.close + '</button></div>';
