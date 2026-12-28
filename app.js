@@ -205,7 +205,8 @@
     var bar = '<div class="bar"><div class="who">' + esc(feed.group.name) + '<small>' + esc(feed.school || '') + (feed.school ? ' · ' : '') + 'Lessons</small></div><div class="grow"></div>' +
       '<button class="ibtn" data-go="-1"' + (i <= 0 ? ' disabled' : '') + ' aria-label="Previous session">' + ICON.left + '</button>' +
       '<button class="ibtn" data-go="1"' + (i < 0 || i >= list.length - 1 ? ' disabled' : '') + ' aria-label="Next session">' + ICON.right + '</button>' +
-      (s && s.kind === 'f2f' && !s.cancelled ? '<button class="pill" data-present aria-label="Projector view">' + ICON.screen + '<span class="lbl">Project</span></button>' : '') + '</div>';
+      // Always there, invisible when a lesson can't be projected (online weeks, no class), so the arrows never move.
+      '<button class="pill"' + (s && s.kind === 'f2f' && !s.cancelled ? '' : ' disabled') + ' data-present aria-label="Projector view">' + ICON.screen + '<span class="lbl">Project</span></button></div>';
 
     if (!s) {
       app.innerHTML = bar + '<main><div class="msg">No lessons yet — they appear here on the day of each class.</div></main>';
